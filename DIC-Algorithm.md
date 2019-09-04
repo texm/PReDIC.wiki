@@ -4,7 +4,7 @@ In this section I provide a quick summary of the algorithm, which relies on defi
 
 <img src="images/Parameters.png" width="200">
 
-If you can find the displacement of any point in the reference subset, you can use this to determine the coordinates of the deformed subset. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image.
+If you can find the displacement of any point in the reference subset, you can use this to determine the coordinates of the deformed subset. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image. I explain the definition of this displacement field below.
 
 ## Summary
 
@@ -18,7 +18,7 @@ At which point we know that our deformed subset matches our reference subset wel
 
 A new reference subset is then chosen and the process is repeated.
 
-## Defining the deformed subset
+## Displacement field
 
 <img src="images/Deformation.png" width="500">
 
@@ -34,7 +34,7 @@ This is given to us as the following.
 
 <img src="images/DisplacementField.png" width="300">
 
-Here u(Q) is the x displacement for any other point in the subset.
+Here u(Q) is the x displacement for any other point in the reference subset.
 
 du(P)/dx is how much the x displacement field changes with changes in x in the subset, at the point P. 
 
@@ -42,7 +42,9 @@ du(P)/dy is how much the x displacement field changes with changes in y in the s
 
 Delta x and delta y denotes the separation of point Q, from the point P, in the reference subset. 
 
-The multiplication of these values allow us to estimate the x displacement of any point in the reference subset. The same applies to the y displacement.
+The multiplication of these values allow us to estimate the x displacement of any point in the reference subset. 
+
+The same applies to parameter v and the y displacement.
 
 Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset. This is expanded on with reference to the MATLAB code below.
 
@@ -56,26 +58,53 @@ Being able to define the displacement of any point in the reference subset throu
 ## Initial guess
 `q_0` are the initial parameters to be optimised.
 
-These are (doc image 1)[u, v, du/dx, du/dy, dv/dx, dv/dy]. Only u & v can be supplied through `ini_guess`.
+<img src="images/Parameters.png" width="200">
 
-All u & v within the range(-15 to +15) of the initial guess are checked, through the sum of their differences squared. Note: the deformed subset here is square?
+Only u & v can be supplied through `ini_guess`.
+
+All u & v within the range(hardcoded as -15 to +15) of the initial guess are checked, through the sum of their differences squared. Note: the deformed subset here is square?
 
 ## Fit spline
+
 The spline fitting used here is one that suits gridded data. This function is used to generate an image?(what data type?)of higher resolution than the original deformed image. Data points are interpolated between the pixels. This apparently allows for greater accuracy to the sub pixel level.
 
 ## Correlation loop
-`yy` & `xx` are used to iterate through all the pixels(not on the edge) and calculate their respective parameters (12 output data points).
+`yy` & `xx` are used to iterate through all the pixels between `Xmin`,`Ymin` & `Xmax`,`Ymax`, and calculate their respective parameters (12 output data points).
 
 Set current parameters `q_k`, to last iterations parameters.
 
 ### NR optimisation
-Here we iterate until it is converged or stopping criteria is met.
-This uses the newton raphson method.
-In this process the correlation coefficient is calculate via approximation.
+
+Here we iterate until parameters have converged according to stopping criteria.
+
+This uses the Newton-Raphson iteration method. Defined below
+
+<img src="images/NR.png" width="200">
+
+<img src="images/NRP.png" width="200">
+
+*I think this may be slightly wrong. The hessian and gradient are of an object that relates to the correlation coefficient, so shouldn't just be P.
+
+This is expressed in the code as:
+
+```Matlab
+% Compute the next guess and update the values
+delta_q = HESS\(-GRAD_last);                     % Find the difference between q_k+1 and q_k
+q_k = q_k + delta_q;                             % q_k+1 = q_k + delta_q
+[C, GRAD, HESS] = C_First_Order(q_k);            % Compute new values
+```
+The stopping criteria relies on the convergence of the correlation coefficient and the change in sum of the parameters.
+
+```Matlab
+% Check to see if the values have converged according to the stopping criteria
+if n > Max_num_iter || ( abs(C-C_last) < TOL(1) && all(abs(delta_q) < TOL(2)) )
+    optim_completed = true;
+end
+```
 
 ### C first order
 So here is where things get kinda confusing I think.
-Like James mentioned, i think this function can return multiple objects and execute extra code depending on how it is called.
+Like James mentioned, I think this function can return multiple objects and execute extra code depending on how it is called.
 The first part calculates our correlation coefficient C.
 The second part calculates the gradient of C.
 The third part calculates the hessian of C.
@@ -83,33 +112,36 @@ Each of these pieces are used to perform the Newton-Raphson iteration method.
 
 To calculate C we need to compare our reference subset with the deformed subset, keeping in mind this deformed subset changes with each iteration. As we are improving those parameters which define the deformed subset to best match our reference subset.
 
-Here we are finding a set of x,y coordinates that will locate and define the deformed subset in the deformed image. The deformed image is now the object calculated using the spline function.
+Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed image is now the object calculated using the spline function.
+
+
 #### explanation
+
+This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
 ```Matlab
     % i and j will define the subset points to be compared.
     i = -floor(subset_size/2) : 1 : floor(subset_size/2);
     j = -floor(subset_size/2) : 1 : floor(subset_size/2);
 ```
-This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
+I show what I think the `I/J_matrix` objects look like below.
+
 ```Matlab
     % I_matrix and J_matrix are the grid of data points formed by vectors i and j
     [I_matrix,J_matrix] = meshgrid(i,j);
 ```
-*show what this looks like
 <img src="images/IJ_Matrix.png" width="200">
 
+`I` & `J` are basically two 1xN arrays. Together they give the (i,j) coordinates for all points in the subset.
 
 ```Matlab
     % Store the number of points in the subset
     N = subset_size.*subset_size;
-```
-    
-```Matlab
+
     % Reshape the I and J from grid matrices into vectors containing the (x,y) coordinates of each point
     I = reshape(I_matrix, 1,N);
     J = reshape(J_matrix, 1,N);
 ```
-`I` & `J` are basically two 1xN arrays. Together they give the i,j coordinates for all points in the subset.
+We now transform each point in this square subset (i,j), into its (x,y) coordinates in the deformed image, according to the `q_k` parameters.
     
 ```Matlab
     % Since the deformed subset is not a rectangular grid this forces us to write out 
@@ -117,14 +149,19 @@ This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now 
     X = Xp + u + I + I.*du_dx + J.*du_dy;
     Y = Yp + v + J + J.*dv_dy + I.*dv_dx;
 ```
-We now transform each point in this square subset, into its x,y coordinates in the deformed image, according to the `q_k` parameters.
 
-These equations are based on the series expansion shown in the overview. 
+These equations are based on the taylor series approximation of the displacement field shown in the overview. 
 
+```
 u(i,j) = u(Xp) + I*du/dx + J*du/dy
 
 *u(Xp) = u
 
-def_xy(Xp+i) = Xp + i + u(i,j)
+def_x = Xp + i + u(i,j)
+def_y = Yp + j + v(i,j)
+```
+<img src="images/disp_ij.png" width="200">
 
-To find the x coordinate of (Xp + i, from the reference subset) we find the displacement field at i, and add it onto the coordinate.
+<img src="images/def_ij.png" width="200">
+
+We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the coordinate. The x and y component are calculated separately.
