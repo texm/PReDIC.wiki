@@ -5,8 +5,8 @@ In this section I will show how you can find the displacement of any point in th
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. At each iteration the correlation coefficient is calculated between reference subset and the deformed subset. This correlation coefficient is used in the process of improving the parameters.
 
 Once these parameters have been improved sufficiently, a new reference subset is chosen and the process is repeated.
-
-![](images/Deformation.png)
+##Defining the deformed subset
+<img src="images/Deformation.png" width="350">
 
 In this image P is the point in the centre of the subset, in the MATLAB code this is `Xp`, `Yp`.
 u(P) is the x component of the displacement field. v(P) is the y component of the displacement field. The displacement field gives a value of displacement to every coordinate.
