@@ -1,10 +1,14 @@
 # Overview
 
-In this section I will show how you can find the displacement of any point in the reference subset, using the six parameters of `q_k`. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image.
+In this section I provide a quick summary of the algorithm, which relies on defining the deformed subset via the 6 parameters below, or `q_k` in the code. 
 
-##Summary
+<img src="images/Parameters.png" width="200">
 
-The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. 
+If you can find the displacement of any point in the reference subset, you can use this to determine the coordinates of the deformed subset. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image.
+
+## Summary
+
+The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset of the deformed image at each iteration. 
 
 In order to classify an "improvement" of the parameters, the two regions have their correlation coefficient calculated, quantifying how closely they match.
 
@@ -25,7 +29,7 @@ u(P) is the x component of the displacement field, at the point P.
 v(P) is the y component of the displacement field, at the point P.
 
 The displacement field gives a value of displacement to every coordinate.
-We can find the displacement of any point in this subset via a taylor series expansion.
+We can find the displacement of any point in this subset, Q, via a taylor series expansion about the point P.
 This is given to us as the following.
 
 <img src="images/DisplacementField.png" width="300">
@@ -36,13 +40,11 @@ du(P)/dx is how much the x displacement field changes with changes in x in the s
 
 du(P)/dy is how much the x displacement field changes with changes in y in the subset, at the point P. 
 
-Delta x and delta y denotes the separation of point Q in the reference subset. 
+Delta x and delta y denotes the separation of point Q, from the point P, in the reference subset. 
 
 The multiplication of these values allow us to estimate the x displacement of any point in the reference subset. The same applies to the y displacement.
 
-Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset.
-
-
+Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset. This is expanded on with reference to the MATLAB code below.
 
 # Matlab
 
