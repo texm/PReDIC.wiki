@@ -20,6 +20,8 @@ The displacement field gives a value of displacement to every coordinate.
 We can find the displacement of any point in this subset via a taylor series expansion.
 This is given to us as the following.
 
+<img src="images/DisplacementField.png" width="500">
+
 Here u(Q) is the x displacement for any other point in the subset. du(P)/dx is how much the x displacement field changes with changes in x in the subset. du(P)/dy is how much the x displacement field changes with changes in y in the subset. If we multiply each of these by the x and y difference from P of point Q in the reference subset (delta x,y). Then we can estimate the x displacement of any point in the reference subset. This allows us to define a region in the deformed image to be our deformed subset.
 
 These parameters are iteratively improved for every subset in the reference image. First they are used to define a deformed subset. This area then has its correlation coefficient calculated (A measurement for how closely they match). Through the newton raphson iteration method the parameters are changed until they converge. At this point we know that our deformed subset matches our reference subset well and we can use the u & v value to give the x and y displacement.
