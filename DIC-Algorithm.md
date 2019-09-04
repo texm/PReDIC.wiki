@@ -150,16 +150,8 @@ We now transform each point in this square subset (i,j), into its (x,y) coordina
     Y = Yp + v + J + J.*dv_dy + I.*dv_dx;
 ```
 
-These equations are based on the taylor series approximation of the displacement field shown in the overview. 
+These equations are based on the taylor series approximation of the displacement field shown in the overview. Here u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
 
-```
-u(i,j) = u(Xp) + I*du/dx + J*du/dy
-
-*u(Xp) = u
-
-def_x = Xp + i + u(i,j)
-def_y = Yp + j + v(i,j)
-```
 <img src="images/disp_ij.png" width="200">
 
 <img src="images/def_ij.png" width="200">
