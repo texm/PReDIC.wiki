@@ -2,9 +2,17 @@
 
 In this section I will show how you can find the displacement of any point in the reference subset, using the six parameters of `q_k`. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image.
 
-The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. At each iteration the correlation coefficient is calculated between reference subset and the deformed subset. This correlation coefficient is used in the process of improving the parameters.
+##Summary
 
-Once these parameters have been improved sufficiently, a new reference subset is chosen and the process is repeated.
+The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. 
+
+In order to classify an "improvement" of the parameters, the two regions have their correlation coefficient calculated, quantifying how closely they match.
+
+This coefficient is improved iteratively via the Newton-Raphson method, until it converges. 
+
+At which point we know that our deformed subset matches our reference subset well and we can use the `u` & `v` value to give the x and y displacement.
+
+A new reference subset is then chosen and the process is repeated.
 
 ## Defining the deformed subset
 
@@ -34,7 +42,7 @@ The multiplication of these values allow us to estimate the x displacement of an
 
 Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset.
 
-We now wish to change these parameters until the region it defines, the deformed subset, actually matches our reference subset. This is done by calculating the two regions correlation coefficient. This coefficient is improved iteratively via the Newton-Raphson method, until it converges. At which point At this point we know that our deformed subset matches our reference subset well and we can use the `u` & `v` value to give the x and y displacement.
+
 
 # Matlab
 
