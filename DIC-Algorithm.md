@@ -58,7 +58,7 @@ This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now 
     [I_matrix,J_matrix] = meshgrid(i,j);
 ```
 *show what this looks like
-![](images/IJ_Matrix.png = 200x)
+![](images/IJ_Matrix.png =200x)
 
 ```Matlab
     % Store the number of points in the subset
