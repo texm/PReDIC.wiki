@@ -2,7 +2,9 @@
 
 In this section I will show how you can find the displacement of any point in the reference subset, using the six parameters of `q_k`. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image.
 
-##Summary
+<img src="images/Parameters.png" width="500">
+
+## Summary
 
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. 
 
