@@ -152,9 +152,9 @@ We now transform each point in this square subset (i,j), into its (x,y) coordina
 
 These equations are based on the taylor series approximation of the displacement field shown in the overview. Below u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
 
-<img align="left" src="images/disp_ij.png" width="300">
+<img align="centre" src="images/disp_ij.png" width="300">
 
-<img align="left" src="images/def_ij.png" width="300">
+<img align="centre" src="images/def_ij.png" width="300">
 
 We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
 
