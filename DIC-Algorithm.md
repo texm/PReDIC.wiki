@@ -79,11 +79,11 @@ Here we iterate until parameters have converged according to stopping criteria.
 
 This uses the Newton-Raphson iteration method. Defined below
 
-<img src="images/NR.png" width="200">
+<img src="images/NR.png" width="500">
 
-<img src="images/NRP.png" width="200">
+<img src="images/NRP.png" width="500">
 
-*I think this may be slightly wrong. The hessian and gradient are of an object that relates to the correlation coefficient, so shouldn't just be P.
+*I think this may be slightly wrong. The hessian and gradient are of an object that relates to the correlation coefficient, so shouldn't just be Q.
 
 This is expressed in the code as:
 
@@ -131,7 +131,7 @@ I show what I think the `I/J_matrix` objects look like below.
 ```
 <img src="images/IJ_Matrix.png" width="200">
 
-`I` & `J` are basically two 1xN arrays. Together they give the (i,j) coordinates for all points in the subset.
+`I` & `J` (below, not the ones above!) are basically two 1xN arrays. Together they give the (i,j) coordinates for all points in the subset.
 
 ```Matlab
     % Store the number of points in the subset
@@ -152,9 +152,9 @@ We now transform each point in this square subset (i,j), into its (x,y) coordina
 
 These equations are based on the taylor series approximation of the displacement field shown in the overview. Below u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
 
-<img src="images/disp_ij.png" width="300">
+<img src="images/disp_ij.png" width="500">
 
-<img src="images/def_ij.png" width="300">
+<img src="images/def_ij.png" width="500">
 
 We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
 
