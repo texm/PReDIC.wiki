@@ -115,7 +115,7 @@ To calculate C we need to compare our reference subset with the deformed subset,
 Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed image is now the object calculated using the spline function.
 
 
-#### explanation
+#### Defining the deformed subset
 
 This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
 ```Matlab
@@ -150,10 +150,16 @@ We now transform each point in this square subset (i,j), into its (x,y) coordina
     Y = Yp + v + J + J.*dv_dy + I.*dv_dx;
 ```
 
-These equations are based on the taylor series approximation of the displacement field shown in the overview. Here u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
+These equations are based on the taylor series approximation of the displacement field shown in the overview. Below u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
 
-<img src="images/disp_ij.png" width="200">
+<img src="images/disp_ij.png" width="300">
 
-<img src="images/def_ij.png" width="200">
+<img src="images/def_ij.png" width="300">
 
-We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the coordinate. The x and y component are calculated separately.
+We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
+
+#### Correlation coefficient C
+
+#### Gradient
+
+#### Hessian
