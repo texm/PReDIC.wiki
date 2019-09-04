@@ -81,6 +81,8 @@ This uses the Newton-Raphson iteration method. Defined below
 
 <img src="images/NR.png" width="300">
  .
+
+
 <img src="images/NRP.png" width="300">
 
 *I think this may be slightly wrong. The hessian and gradient are of an object that relates to the correlation coefficient, so shouldn't just be Q.
@@ -153,8 +155,6 @@ We now transform each point in this square subset (i,j), into its (x,y) coordina
 These equations are based on the taylor series approximation of the displacement field shown in the overview. Below u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
 
 <img src="images/disp_ij.png" width="300">
-
-
 .
 
 
