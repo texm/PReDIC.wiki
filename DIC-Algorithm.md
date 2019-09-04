@@ -5,11 +5,18 @@ In this section I will show how you can find the displacement of any point in th
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset within the deformed image at each iteration. At each iteration the correlation coefficient is calculated between reference subset and the deformed subset. This correlation coefficient is used in the process of improving the parameters.
 
 Once these parameters have been improved sufficiently, a new reference subset is chosen and the process is repeated.
-##Defining the deformed subset
-<img src="images/Deformation.png" width="350">
+
+## Defining the deformed subset
+
+<img src="images/Deformation.png" width="500">
 
 In this image P is the point in the centre of the subset, in the MATLAB code this is `Xp`, `Yp`.
-u(P) is the x component of the displacement field. v(P) is the y component of the displacement field. The displacement field gives a value of displacement to every coordinate.
+
+u(P) is the x component of the displacement field, at the point P.
+
+v(P) is the y component of the displacement field, at the point P.
+
+The displacement field gives a value of displacement to every coordinate.
 We can find the displacement of any point in this subset via a taylor series expansion.
 This is given to us as the following.
 
@@ -17,32 +24,34 @@ Here u(Q) is the x displacement for any other point in the subset. du(P)/dx is h
 
 These parameters are iteratively improved for every subset in the reference image. First they are used to define a deformed subset. This area then has its correlation coefficient calculated (A measurement for how closely they match). Through the newton raphson iteration method the parameters are changed until they converge. At this point we know that our deformed subset matches our reference subset well and we can use the u & v value to give the x and y displacement.
 
-# Initialise
+# Matlab
+
+## Initialise
 `Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the reference image to be iterated over.
 
 `Xp`,`Yp` are the current point of interest. The point P in the above image, it will be the centre of the subset.
 
-# Initial guess
+## Initial guess
 `q_0` are the initial parameters to be optimised.
 
 These are (doc image 1)[u, v, du/dx, du/dy, dv/dx, dv/dy]. Only u & v can be supplied through `ini_guess`.
 
 All u & v within the range(-15 to +15) of the initial guess are checked, through the sum of their differences squared. Note: the deformed subset here is square?
 
-# Fit spline
+## Fit spline
 The spline fitting used here is one that suits gridded data. This function is used to generate an image?(what data type?)of higher resolution than the original deformed image. Data points are interpolated between the pixels. This apparently allows for greater accuracy to the sub pixel level.
 
-# Correlation loop
+## Correlation loop
 `yy` & `xx` are used to iterate through all the pixels(not on the edge) and calculate their respective parameters (12 output data points).
 
 Set current parameters `q_k`, to last iterations parameters.
 
-## NR optimisation
+### NR optimisation
 Here we iterate until it is converged or stopping criteria is met.
 This uses the newton raphson method.
 In this process the correlation coefficient is calculate via approximation.
 
-## C first order
+### C first order
 So here is where things get kinda confusing I think.
 Like James mentioned, i think this function can return multiple objects and execute extra code depending on how it is called.
 The first part calculates our correlation coefficient C.
@@ -53,7 +62,7 @@ Each of these pieces are used to perform the Newton-Raphson iteration method.
 To calculate C we need to compare our reference subset with the deformed subset, keeping in mind this deformed subset changes with each iteration. As we are improving those parameters which define the deformed subset to best match our reference subset.
 
 Here we are finding a set of x,y coordinates that will locate and define the deformed subset in the deformed image. The deformed image is now the object calculated using the spline function.
-### explanation
+#### explanation
 ```Matlab
     % i and j will define the subset points to be compared.
     i = -floor(subset_size/2) : 1 : floor(subset_size/2);
