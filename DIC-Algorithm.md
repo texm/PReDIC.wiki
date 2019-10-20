@@ -15,7 +15,7 @@ The deformed subset is defined by the six parameters below 'q_k'.
 
 <img src="images/Parameters.png" width="200">
 
-These parameters describe a transformation of coordinates, as such we are then able to compare the values at these coordinates in the deformed image with those in the reference subset.
+These parameters describe a displacement field, this allows us to compare the values at a set of coordinates in the deformed image with those in the reference subset. The displacement field and it's parameters are more fully defined in following sections.
 
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset of the deformed image at each iteration. 
 
