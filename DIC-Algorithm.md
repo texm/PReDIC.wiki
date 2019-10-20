@@ -78,16 +78,16 @@ All u & v within the range(hardcoded as -15 to +15) of the initial guess are che
 ## Spline interpolation
 
 A spline is used to interpolate pixel values at points between those given by the images grid of pixels. This is necessary when defining the deformed subset as the grid which describes it will likely relate to sub-pixel coordinates.
-We have chosen to use `RectBivariateSpline` from the scipi.interpolate package. This spline function fits to gridded data, can be defined over 2 variables and can be specified to be up to a degree of 5. It also includes methods for determining the derivative at specified coordinates, necessary for the algorithm.
+We have chosen to use `RectBivariateSpline` from the `scipi.interpolate` package. This spline function fits to gridded data, is defined over 2 variables and can be specified up to an order of 5. It also includes methods for determining the derivative at specified coordinates, necessary for the algorithm.
 
-## Correlation coefficient
-`yy` & `xx` are used to iterate through all the pixels between `Xmin`,`Ymin` & `Xmax`,`Ymax`, and calculate their respective parameters (12 output data points).
+## Main loop
 
-Set current parameters `q_k`, to last iterations parameters.
+Variables `yy` & `xx` are used to iterate through all the subset defining coordinates between `Xmin`,`Ymin` & `Xmax`,`Ymax`.
+At each coordinate the parameters `q_k` defining the deformed images displacement are calculated.
 
 ### Newton-Raphson iteration
 
-Here we iterate until parameters have converged according to stopping criteria.
+Parameters `q_k` are optimised via the Newton-Raphson root finding algorithm. This algorithm relies on the determination of xyz of the deformed and reference subsets. Parameters are updated according to a. This iterates until parameters have converged according to the stopping criteria.
 
 This uses the Newton-Raphson iteration method. Defined below
 
@@ -103,19 +103,17 @@ This uses the Newton-Raphson iteration method. Defined below
 
 This is expressed in the code as:
 
-```Matlab
-% Compute the next guess and update the values
-delta_q = HESS\(-GRAD_last);                     % Find the difference between q_k+1 and q_k
-q_k = q_k + delta_q;                             % q_k+1 = q_k + delta_q
-[C, GRAD, HESS] = C_First_Order(q_k);            % Compute new values
+```Python
+delta_q = np.linalg.lstsq(HESS,(-GRAD_last), rcond=None)       # Find the difference between q_k+1 and q_k
+self.q_k = self.q_k + delta_q[0]                               # q_k+1 = q_k + delta_q[0]
+C, GRAD, HESS = self.cfo.calculate(self.q_k, self.Xp, self.Yp) # Compute new values
 ```
 The stopping criteria relies on the convergence of the correlation coefficient and the change in sum of the parameters.
 
-```Matlab
-% Check to see if the values have converged according to the stopping criteria
-if n > Max_num_iter || ( abs(C-C_last) < TOL(1) && all(abs(delta_q) < TOL(2)) )
-    optim_completed = true;
-end
+```Python
+# Check to see if the values have converged according to the stopping criteria
+if n > self.Max_num_iter or (abs(C-C_last) < self.TOL[0] and all(abs(delta_q[0]) < self.TOL[1])):
+    optim_completed = True
 ```
 
 ### C first order
