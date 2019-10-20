@@ -57,12 +57,14 @@ The same applies to parameter v and the y displacement.
 
 Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset.
 
-# Matlab
+# Execution
 
-## Initialise
-`Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the reference image to be iterated over.
+Here we outline some of the relevant code for clarity.
 
-`Xp`,`Yp` are the current point of interest. The point P in the above image, it will be the centre of the subset.
+## Setting parameters
+`Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the set of reference images to be iterated over.
+
+`Xp`,`Yp` are the current point of interest. With relation to the discussion earlier, this is the point P in the above image, it will be the centre of the subset.
 
 ## Initial guess
 `q_0` are the initial parameters to be optimised.
@@ -71,18 +73,19 @@ Being able to define the displacement of any point in the reference subset throu
 
 Only u & v can be supplied through `ini_guess`.
 
-All u & v within the range(hardcoded as -15 to +15) of the initial guess are checked, through the sum of their differences squared. Note: the deformed subset here is square?
+All u & v within the range(hardcoded as -15 to +15) of the initial guess are checked. These values are used to define a reference subset and deformed subset. The sum of the differences squared between these images is used to determine the value of u & v that is most closely correlated. These values work as the starting point for the main execution of the algorithm.
 
-## Fit spline
+## Spline interpolation
 
-The spline fitting used here is one that suits gridded data. This function is used to generate an image?(what data type?)of higher resolution than the original deformed image. Data points are interpolated between the pixels. This apparently allows for greater accuracy to the sub pixel level.
+A spline is used to interpolate pixel values at points between those given by the images grid of pixels. This is necessary when defining the deformed subset as the grid which describes it will likely relate to sub-pixel coordinates.
+We have chosen to use `RectBivariateSpline` from the scipi.interpolate package. This spline function fits to gridded data, can be defined over 2 variables and can be specified to be up to a degree of 5. It also includes methods for determining the derivative at specified coordinates, necessary for the algorithm.
 
-## Correlation loop
+## Correlation coefficient
 `yy` & `xx` are used to iterate through all the pixels between `Xmin`,`Ymin` & `Xmax`,`Ymax`, and calculate their respective parameters (12 output data points).
 
 Set current parameters `q_k`, to last iterations parameters.
 
-### NR optimisation
+### Newton-Raphson iteration
 
 Here we iterate until parameters have converged according to stopping criteria.
 
