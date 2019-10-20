@@ -1,5 +1,3 @@
-# Execution
-
 Here we outline some of the relevant code for clarity.
 
 ## Setting parameters
@@ -48,7 +46,7 @@ if n > self.Max_num_iter or (abs(C-C_last) < self.TOL[0] and all(abs(delta_q[0])
 ```
 
 ### C first order
-Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed subsets values at these coordinates are found using the spline function.
+Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed subsets values at these coordinates are found using the spline function. We then calculate the necessary values relating these parameters and subsets.
 
 #### Defining the deformed subset
 
