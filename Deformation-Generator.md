@@ -33,7 +33,7 @@ these numbers relate to the `.Matrix(1,2,3,4,5,6)` variables.
 
 ## From command line
 
-Run `Python deformation_generation`. The program takes 8 arguments otherwise it will run a default generation. 
+Run `Python deformation_generation.py`. The program takes 8 arguments otherwise it will run a default generation. 
 
 The arguments are as follows:
 - Size of image to be generated, given as the width in pixels eg. 100.
