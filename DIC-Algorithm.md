@@ -11,7 +11,7 @@ Each reference subset is defined by it's centre point. The full collection of re
 The displacement here is defined as the number of pixels in the x & y direction the centre point in the reference subset is moved by to reach its location in the deformed image. After having found a match for all of the subsets, the displacements of each centre point covered by these subsets is known.
 
 The deformed subset is a region in the deformed image we wish to match to the reference subset.
-The deformed subset is defined by the six parameters below 'q_k'.
+The deformed subset is defined by the six parameters below `q_k`.
 
 <img src="images/Parameters.png" width="200">
 
@@ -31,13 +31,13 @@ A new reference subset is then chosen and the process is repeated.
 
 <img src="images/Deformation.png" width="500">
 
-In this image P is the point in the centre of the subset, in the MATLAB code this is `Xp`, `Yp`.
+In this image P is the point in the centre of the subset, in our code this is `Xp`, `Yp`.
 
 u(P) is the x component of the displacement field, at the point P.
 
 v(P) is the y component of the displacement field, at the point P.
 
-The displacement field gives a value of displacement to every coordinate.
+The displacement field gives a value of displacement to every coordinate in our reference subset.
 We can find the displacement of any point in this subset, Q, via a taylor series expansion about the point P.
 This is given to us as the following.
 
@@ -55,7 +55,7 @@ The multiplication of these values allow us to estimate the x displacement of an
 
 The same applies to parameter v and the y displacement.
 
-Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset. This is expanded on with reference to the MATLAB code below.
+Being able to define the displacement of any point in the reference subset through the use of these 6 parameters allows us to define a region in the deformed image to be our deformed subset.
 
 # Matlab
 
