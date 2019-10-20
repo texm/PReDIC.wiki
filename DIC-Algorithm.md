@@ -58,51 +58,36 @@ if n > self.Max_num_iter or (abs(C-C_last) < self.TOL[0] and all(abs(delta_q[0])
 ```
 
 ### C first order
-So here is where things get kinda confusing I think.
-Like James mentioned, I think this function can return multiple objects and execute extra code depending on how it is called.
-The first part calculates our correlation coefficient C.
-The second part calculates the gradient of C.
-The third part calculates the hessian of C.
-Each of these pieces are used to perform the Newton-Raphson iteration method.
-
-To calculate C we need to compare our reference subset with the deformed subset, keeping in mind this deformed subset changes with each iteration. As we are improving those parameters which define the deformed subset to best match our reference subset.
-
-Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed image is now the object calculated using the spline function.
-
+Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed subsets values at these coordinates are found using the spline function.
 
 #### Defining the deformed subset
 
-This defines a square subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
-```Matlab
-    % i and j will define the subset points to be compared.
-    i = -floor(subset_size/2) : 1 : floor(subset_size/2);
-    j = -floor(subset_size/2) : 1 : floor(subset_size/2);
+This defines a square reference subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
+```Python
+i = np.arange(-half_subset, half_subset + 1, dtype=int)
+j = np.arange(-half_subset, half_subset + 1, dtype=int)
 ```
-I show what I think the `I/J_matrix` objects look like below.
+Together `I_matrix` and `J_matrix` form the set of all coordinates that describe the subset. For clarity a visualisation of these array objects is provided.
 
-```Matlab
-    % I_matrix and J_matrix are the grid of data points formed by vectors i and j
-    [I_matrix,J_matrix] = meshgrid(i,j);
+```Python
+    self.I_matrix, self.J_matrix = np.meshgrid(i, j)
 ```
 <img src="images/IJ_Matrix.png" width="200">
 
-`I` & `J` (below, not the ones above!) are basically two 1xN arrays. Together they give the (i,j) coordinates for all points in the subset.
+`I` & `J` are flattened for calculation. Together they give the (i,j) coordinates for all points in the subset.
 
-```Matlab
-    % Store the number of points in the subset
-    N = subset_size.*subset_size;
+```Python
+self.N = self.subset_size * self.subset_size
+		
+self.I = np.reshape(self.I_matrix, (1, self.N), 'F')
+self.J = np.reshape(self.J_matrix, (1, self.N), 'F')
 
-    % Reshape the I and J from grid matrices into vectors containing the (x,y) coordinates of each point
-    I = reshape(I_matrix, 1,N);
-    J = reshape(J_matrix, 1,N);
 ```
 We now transform each point in this square subset (i,j), into its (x,y) coordinates in the deformed image, according to the `q_k` parameters.
     
-```Matlab
-    % Since the deformed subset is not a rectangular grid this forces us to write out 
-    % every x coordinate in vector X and every corresponding y in vector Y
-    X = Xp + u + I + I.*du_dx + J.*du_dy;
-    Y = Yp + v + J + J.*dv_dy + I.*dv_dx;
+```Python
+self.X = Xp + u + self.I + np.multiply(self.I, du_dx) + np.multiply(self.J, du_dy)
+self.Y = Yp + v + self.J + np.multiply(self.J, dv_dy) + np.multiply(self.I, dv_dx)
 ```
 
 These equations are based on the taylor series approximation of the displacement field shown in the overview. Below u(Xp,Yp) is the equivalent of u(P) seen in the overview, and so its x displacement is simply u.
