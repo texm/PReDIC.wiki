@@ -12,7 +12,9 @@ The displacement here is defined as the number of pixels in the x & y direction 
 
 The deformed subset is a region in the deformed image we wish to match to the reference subset.
 The deformed subset is defined by the six parameters below 'q_k'.
+
 <img src="images/Parameters.png" width="200">
+
 These parameters describe a transformation of coordinates, as such we are then able to compare the values at these coordinates in the deformed image with those in the reference subset.
 
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset of the deformed image at each iteration. 
