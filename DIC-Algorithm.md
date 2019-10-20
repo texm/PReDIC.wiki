@@ -95,9 +95,6 @@ These equations are based on the taylor series approximation of the displacement
 <img src="images/disp_ij.png" width="300">
 
 
-.
-
-
 <img src="images/def_ij.png" width="300">
 
 We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
