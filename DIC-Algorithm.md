@@ -28,7 +28,7 @@ At each coordinate the parameters `q_k` defining the deformed images displacemen
 
 ### Newton-Raphson iteration
 
-Parameters `q_k` are optimised via the Newton-Raphson root finding algorithm. This algorithm relies on the determination of xyz of the deformed and reference subsets. Parameters are updated according to a. This iterates until parameters have converged according to the stopping criteria. It is described as follows,
+Parameters `q_k` are optimised via the Newton-Raphson root finding algorithm. This algorithm attempts to find the roots (`q_k` parameters) of our correlation coefficient function. The algorithm is able to iteratively improve these parameters towards the root by calculating the value of the correlation coefficient, it's gradient and hessian matrix at some initial value for `q_k`. This process continues until parameters have converged according to the stopping criteria. It is described as follows,
 
 <img src="images/Newton.png" width="300">
 
@@ -92,6 +92,11 @@ To find its x coordinate we determine the displacement field at (i,j), which is 
 
 #### Correlation coefficient C
 
-#### Gradient
+The correlation coefficient is given by the sum of the square differences of the subsets, divided by the sum of the square of the reference subset. In the following code, f relates to the reference subset, while g relates to the deformed subset.
 
-#### Hessian
+```Python
+SS_f_g = np.sum(np.sum(np.square((f-g))))
+SS_f_sq = np.sum(np.sum(np.square(f)))
+
+C = np.divide(SS_f_g, SS_f_sq)
+```
