@@ -31,7 +31,7 @@ At each coordinate the parameters `q_k` defining the deformed images displacemen
 Parameters `q_k` are optimised via the Newton-Raphson root finding algorithm. This algorithm relies on the determination of xyz of the deformed and reference subsets. Parameters are updated according to a. This iterates until parameters have converged according to the stopping criteria.
 
 This uses the Newton-Raphson iteration method. Defined below
-
+IMAGE HERE
 <img src="images/NR.png" width="300">
 
 
@@ -39,8 +39,6 @@ This uses the Newton-Raphson iteration method. Defined below
 
 
 <img src="images/NRP.png" width="300">
-
-*I think this may be slightly wrong. The hessian and gradient are of an object that relates to the correlation coefficient, so shouldn't just be Q.
 
 This is expressed in the code as:
 
@@ -97,7 +95,8 @@ These equations are based on the taylor series approximation of the displacement
 
 <img src="images/def_ij.png" width="300">
 
-We choose a point, (Xp,Yp) + (i,j), in the reference subset. To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
+We choose a point, (Xp,Yp) + (i,j), in the reference subset.
+To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
 
 #### Correlation coefficient C
 
