@@ -1,5 +1,7 @@
 Here we outline some of the relevant code for clarity.
+
 #DIC NR
+
 ## Setting parameters
 `Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the set of reference images to be iterated over.
 
@@ -49,7 +51,7 @@ This process uses the class `C_First_Order`.
 # C first order
 Here we are finding a set of (x,y) coordinates that will locate and define the deformed subset in the deformed image. The deformed subsets values at these coordinates are found using the spline function. We then calculate the necessary values relating these parameters and subsets.
 
-#### Defining the deformed subset
+## Defining the deformed subset
 
 This defines a square reference subset centred on our `Xp`,`Yp` points. The x-axis is now defined by i. The y-axis is now defined by j.
 ```Python
@@ -89,7 +91,7 @@ These equations are based on the taylor series approximation of the displacement
 We choose a point, (Xp,Yp) + (i,j), in the reference subset.
 To find its x coordinate we determine the displacement field at (i,j), which is given by u(i,j), and add it onto the current x coordinate, Xp + i. The x and y component are calculated separately.
 
-#### Correlation coefficient C
+## Correlation coefficient C
 
 The correlation coefficient is given by the sum of the square differences of the subsets, divided by the sum of the square of the reference subset. In the following code, f relates to the reference subset, while g relates to the deformed subset.
 
