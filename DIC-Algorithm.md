@@ -1,12 +1,19 @@
 # Overview
-
-In this section I provide a quick summary of the algorithm, which relies on defining the deformed subset via the 6 parameters below, or `q_k` in the code. 
-
-<img src="images/Parameters.png" width="200">
-
-If you can find the displacement of any point in the reference subset, you can use this to determine the coordinates of the deformed subset. The displacement here is defined as the number of pixels in the x & y direction a point in the reference subset is moved by to reach its location in the deformed image. I explain the definition of this displacement field below.
+Digital Image Correlation is a method used to measure precisely the changes between a series of images.
+This algorithm has been developed and tested with the use case of measuring strain fields on an object over time.
+Test image sets include a reference image, digitally generated with a random speckle pattern, and a deformed image being the same image distorted by ? some set of parameters.
 
 ## Summary
+This algorithm works by defining a subset of the reference image, and trying to find a best match for this subset in the deformed image. 
+
+Each reference subset is defined by it's centre point. The full collection of reference subset centre points will cover every pixel in an image, excluding a portion of its border, as necessary to have the subsets fully defined within the image.
+
+The displacement here is defined as the number of pixels in the x & y direction the centre point in the reference subset is moved by to reach its location in the deformed image. After having found a match for all of the subsets, the displacements of each centre point covered by these subsets is known.
+
+The deformed subset is a region in the deformed image we wish to match to the reference subset.
+The deformed subset is defined by the six parameters below 'q_k'.
+<img src="images/Parameters.png" width="200">
+These parameters describe a transformation of coordinates, as such we are then able to compare the values at these coordinates in the deformed image with those in the reference subset.
 
 The algorithm works to iteratively improve these parameters, as such it is redefining the deformed subset of the deformed image at each iteration. 
 
