@@ -1,7 +1,7 @@
 # Overview
 Digital Image Correlation is a method used to measure precisely the changes between a series of images.
 This algorithm has been developed and tested with the use case of measuring strain fields on an object over time.
-Test image sets include a reference image, digitally generated with a random speckle pattern, and a deformed image being the same image distorted by ? some set of parameters.
+Test image sets include a reference image, digitally generated with a random speckle pattern, and a deformed image being the same image with some level of distortion applied.
 
 ## Summary
 This algorithm works by defining a subset of the reference image, and trying to find a best match for this subset in the deformed image. 
