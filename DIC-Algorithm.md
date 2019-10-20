@@ -1,7 +1,7 @@
-Here we outline some of the relevant code for clarity.
+A look at some of the relevant code for clarity.
 
 # DIC NR
-
+Here we cover some of the main functionality of the class `DIC_NR`.
 ## Setting parameters
 `Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the set of reference images to be iterated over.
 
