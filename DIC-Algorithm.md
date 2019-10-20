@@ -1,6 +1,6 @@
 Here we outline some of the relevant code for clarity.
 
-#DIC NR
+# DIC NR
 
 ## Setting parameters
 `Xmin`, `Ymin` & `Xmax`,`Ymax` indicate the start and end coordinates of the set of reference images to be iterated over.
