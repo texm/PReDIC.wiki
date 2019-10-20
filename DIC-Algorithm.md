@@ -101,3 +101,5 @@ SS_f_sq = np.sum(np.sum(np.square(f)))
 
 C = np.divide(SS_f_g, SS_f_sq)
 ```
+
+The gradient and hessian of this function are also determined and returned for use in the calculation of the next set of parameters.
