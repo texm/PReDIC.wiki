@@ -70,8 +70,8 @@ Together `I_matrix` and `J_matrix` form the set of all coordinates that describe
 ```Python
 self.N = self.subset_size * self.subset_size
 		
-self.I = np.reshape(self.I_matrix, (1, self.N), 'F')
-self.J = np.reshape(self.J_matrix, (1, self.N), 'F')
+self.I = self.I_matrix.flatten()
+self.J = self.J_matrix.flatten()
 
 ```
 We now transform each point in this square subset (i,j), into its (x,y) coordinates in the deformed image, according to the `q_k` parameters.
