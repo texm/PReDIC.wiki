@@ -31,6 +31,8 @@ A new reference subset is then chosen and the process is repeated.
 
 <img src="images/Deformation.png" width="500">
 
+> Source: https://www.sciencedirect.com/science/article/pii/S0030402616310348?via%3Dihub
+
 In this image P is the point in the centre of the subset, in our code this is `Xp`, `Yp`.
 
 u(P) is the x component of the displacement field, at the point P.
